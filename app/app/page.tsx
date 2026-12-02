@@ -9,6 +9,7 @@ import { guestProjectIds, listArchivedProjects, listProjects } from "@/lib/db/re
 import { clientLimit } from "@/lib/plans";
 import { ArrowUpRight, FolderPlus, MessagesSquare, UserCheck, UserPlus } from "lucide-react";
 import { IconBadge } from "@/components/ui/icon-badge";
+import { WarmChat } from "@/components/chat/warm-chat";
 import { listTeam, projectIdsFor } from "@/lib/team/server";
 import { roleLabel } from "@/lib/team/rules";
 import { AddDemoButton } from "./add-demo-button";
@@ -57,6 +58,7 @@ async function Projects() {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-8">
+      <WarmChat />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">

@@ -32,10 +32,14 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const { data } = await supabase.auth.getUser();
+  // getClaims verifies the session token locally (signing keys are cached) and refreshes it when
+  // it has expired, instead of a network round trip to the auth server on every page and click.
+  // This is only the optimistic gate; every page and route still verifies the user itself.
+  const { data } = await supabase.auth.getClaims();
+  const signedIn = Boolean(data?.claims?.sub);
   // The installed app starts at "/?source=pwa": agency users go to their projects, clients to
   // their room (via /app), and everyone else sees the home page instead of the sign-in screen.
-  if (pathname === "/" && searchParams.get("source") === "pwa" && (data.user || request.cookies.has("drifty_guest"))) {
+  if (pathname === "/" && searchParams.get("source") === "pwa" && (signedIn || request.cookies.has("drifty_guest"))) {
     const home = request.nextUrl.clone();
     home.pathname = "/app";
     home.search = "";
@@ -44,7 +48,7 @@ export async function proxy(request: NextRequest) {
   // A client opening the installed app (start_url /app) is let through to /app only, which
   // verifies their guest cookie and sends them to their room.
   const guestHome = request.nextUrl.pathname === "/app" && request.cookies.has("drifty_guest");
-  if (!data.user && !guestHome && request.nextUrl.pathname.startsWith("/app")) {
+  if (!signedIn && !guestHome && request.nextUrl.pathname.startsWith("/app")) {
     const login = request.nextUrl.clone();
     login.pathname = "/login";
     login.search = `?next=${encodeURIComponent(request.nextUrl.pathname)}`;
