@@ -1,5 +1,17 @@
 # Changelog
 
+## Moved to the "Drifty" Nexconn app (2026-12-02)
+
+- The old Nexconn app was blocked by Nexconn (API code 1002), so chat and workspace setup failed.
+  Drifty now runs on the "Drifty" Nexconn app in the **Singapore** data centre
+  (`NEXCONN_API_BASE=https://api.sg-light-api.com`; the browser SDK's default area is Singapore).
+- `POST /api/admin/migrate-rooms` (operator-only, `CRON_SECRET`) recreated all 199 projects'
+  rooms in the new app with their members and re-posted 151 deliverable cards with their status.
+  Old chat history stays in the blocked app; projects, change lists, approvals and the ledger
+  were never in Nexconn and are unchanged.
+- Checked: E2E Round 1 (70), Round 3 (34), Round 4 (61) pass on the new app; the webhook
+  delivers to production in about 1.5 s.
+
 ## Team roles, lime WhatsApp buttons, aligned voice icon (2026-11-23)
 
 - **Dedicated team roles:** invite as Account manager, Project manager, Strategist, Social media
