@@ -33,6 +33,14 @@ export async function proxy(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getUser();
+  // The installed app starts at "/?source=pwa": agency users go to their projects, clients to
+  // their room (via /app), and everyone else sees the home page instead of the sign-in screen.
+  if (pathname === "/" && searchParams.get("source") === "pwa" && (data.user || request.cookies.has("drifty_guest"))) {
+    const home = request.nextUrl.clone();
+    home.pathname = "/app";
+    home.search = "";
+    return NextResponse.redirect(home);
+  }
   // A client opening the installed app (start_url /app) is let through to /app only, which
   // verifies their guest cookie and sends them to their room.
   const guestHome = request.nextUrl.pathname === "/app" && request.cookies.has("drifty_guest");

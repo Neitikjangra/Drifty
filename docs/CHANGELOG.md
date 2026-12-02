@@ -1,5 +1,14 @@
 # Changelog
 
+## Faster app, installed app opens on the home page (2026-12-02)
+
+- **Server moved next to the database:** Vercel functions ran in Washington (iad1) while the
+  database is in Tokyo, so every query crossed the Pacific. `vercel.json` now pins functions to
+  Tokyo (hnd1). Signed-in pages from India: projects 3.8 s → 0.9 s, a project 5 s → about 1 s,
+  team 1.9 s → 0.8 s, report 2.5 s → 0.8 s.
+- **Installed app:** starts at `/?source=pwa`; agency users go straight to their projects, clients
+  to their room, visitors see the home page (not the sign-in screen).
+
 ## Moved to the "Drifty" Nexconn app (2026-12-02)
 
 - The old Nexconn app was blocked by Nexconn (API code 1002), so chat and workspace setup failed.

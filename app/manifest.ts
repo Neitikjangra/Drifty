@@ -6,7 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Drifty",
     short_name: "Drifty",
     description: "Client rooms for agencies: AI change lists, drift checks and dispute-proof approvals.",
-    start_url: "/app",
+    // Opens on the home page; signed-in people are sent on to their projects (proxy.ts).
+    start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",
     background_color: "#0b0c0e",
