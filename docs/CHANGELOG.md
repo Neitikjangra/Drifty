@@ -1,5 +1,15 @@
 # Changelog
 
+## Snappier taps (2026-12-02)
+
+- A thin lime bar at the top starts the instant any link is tapped; loading placeholders show the
+  page outline right away (projects list and project page).
+- The chat code (Nexconn SDK + ChatUI) downloads in the background on the projects list.
+- The proxy checks the session locally (`getClaims`) instead of calling the auth server on every
+  page; pages still verify the user on the server.
+- Measured on the live site from India (warm): projects ~1 s, open a project ~0.9 s, team ~0.9 s.
+  Chat start-up is ~4 s, of which ~2.3 s is Nexconn's own region lookup (`navi.json`), outside Drifty.
+
 ## Faster app, installed app opens on the home page (2026-12-02)
 
 - **Server moved next to the database:** Vercel functions ran in Washington (iad1) while the
